@@ -3,7 +3,7 @@
 نظام إدارة متكامل (فواتير · مخزون · عملاء وموردين · خزينة ومصروفات · تقارير) — **بدون إنترنت، بدون سيرفر، بياناتك على جهازك**.
 
 يعمل في المتصفح، كتطبيق PWA على الموبايل، كتطبيق ويندوز (Electron)، وكتطبيق أندرويد (APK).
-النسخة الحالية: **1.2.0**
+النسخة الحالية: **1.3.0**
 
 ---
 
@@ -65,7 +65,7 @@ bash tools/mk-dist.sh  # يبني dist/ (نسخة الويب + PWA)
 ```bash
 git init
 git add .
-git commit -m "Madar ERP v1.2.0"
+git commit -m "Madar ERP v1.3.0"
 git branch -M main
 git remote add origin https://github.com/<اسم-حسابك>/madar-erp.git
 git push -u origin main
