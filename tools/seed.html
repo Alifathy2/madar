@@ -1,0 +1,20 @@
+<script>
+setTimeout(function(){
+ const D=n=>{const d=new Date(Date.now()-n*864e5);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+ DB.settings.company='شركة النور للتجارة';DB.settings.appName='مدار ERP';DB.settings.phone='0100 123 4567';DB.settings.address='القاهرة - مدينة نصر';DB.settings.currency='ج.م';DB.settings.taxRate=14;DB.settings.openingCash=5000;
+ DB.parties=[{id:'p1',name:'أحمد محمود',type:'customer',phone:'0100 555 111',opening:0,address:'الجيزة'},{id:'p2',name:'مؤسسة السلام',type:'customer',phone:'0111 222 333',opening:0,address:'الإسكندرية'},{id:'p3',name:'مورد الخامات',type:'supplier',phone:'0122 888 999',opening:0,address:'طنطا'},{id:'p4',name:'شركة الأمل',type:'supplier',phone:'0155 777 111',opening:0,address:'القاهرة'}];
+ DB.items=[{id:'i1',name:'لابتوب 15 بوصة',code:'LP-15',cat:'إلكترونيات',unit:'قطعة',cost:12000,price:15500,qty:12,minQty:3},{id:'i2',name:'ماوس لاسلكي',code:'MS-W',cat:'إلكترونيات',unit:'قطعة',cost:180,price:260,qty:48,minQty:10},{id:'i3',name:'كيبورد ميكانيكي',code:'KB-M',cat:'إلكترونيات',unit:'قطعة',cost:900,price:1250,qty:2,minQty:5},{id:'i4',name:'شاشة 24 بوصة',code:'MN-24',cat:'إلكترونيات',unit:'قطعة',cost:3200,price:4200,qty:7,minQty:2},{id:'i5',name:'ورق A4',code:'PP-A4',cat:'قرطاسية',unit:'رزمة',cost:95,price:130,qty:120,minQty:20},{id:'i6',name:'حبر طابعة',code:'IN-01',cat:'قرطاسية',unit:'قطعة',cost:250,price:380,qty:1,minQty:4}];
+ const mk=(no,type,pid,date,lines,paid,tax)=>{const d={id:no,no,type,partyId:pid,partyName:(DB.parties.find(p=>p.id===pid)||{}).name,date,lines,paid,taxRate:tax===undefined?14:tax,discount:0,note:''};const T=docTotals(d);Object.assign(d,{sub:T.sub,taxable:T.taxable,tax:T.tax,total:T.total,cost:T.cost});DB.invoices.push(d);applyStock(d,1)};
+ mk('INV-S-0001','sale','p1',D(6),[{itemId:'i1',name:'لابتوب 15 بوصة',qty:1,price:15500,cost:12000,disc:0},{itemId:'i2',name:'ماوس لاسلكي',qty:2,price:260,cost:180,disc:0}],16000);
+ mk('INV-S-0002','sale','p2',D(4),[{itemId:'i4',name:'شاشة 24 بوصة',qty:2,price:4200,cost:3200,disc:200}],8000);
+ mk('INV-P-0003','purchase','p3',D(3),[{itemId:'i2',name:'ماوس لاسلكي',qty:20,price:180,cost:180,disc:0}],3600);
+ mk('INV-S-0004','sale','p1',D(2),[{itemId:'i5',name:'ورق A4',qty:10,price:130,cost:95,disc:0},{itemId:'i2',name:'ماوس لاسلكي',qty:3,price:260,cost:180,disc:0}],0);
+ mk('INV-SR-0005','sale_return','p2',D(1),[{itemId:'i4',name:'شاشة 24 بوصة',qty:1,price:4200,cost:3200,disc:0}],4200);
+ mk('INV-S-0006','sale','p2',D(0),[{itemId:'i1',name:'لابتوب 15 بوصة',qty:1,price:15500,cost:12000,disc:500}],5000);
+ DB.payments=[{id:'py1',dir:'in',partyId:'p1',partyName:'أحمد محمود',amount:3000,date:D(2),method:'نقدي',ref:'RC-11',note:''},{id:'py2',dir:'out',partyId:'p3',partyName:'مورد الخامات',amount:2000,date:D(1),method:'تحويل بنكي',ref:'PV-07',note:''}];
+ DB.expenses=[{id:'ex1',amount:1200,date:D(5),cat:'إيجار',note:'إيجار المعرض'},{id:'ex2',amount:450,date:D(1),cat:'كهرباء ومياه',note:'فاتورة الشهر'}];
+ save();
+ location.hash=location.hash||'#/dash';
+ shell();render();
+},400);
+</script>

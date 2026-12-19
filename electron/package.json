@@ -1,0 +1,12 @@
+{
+  "name": "madar-erp",
+  "productName": "Madar ERP",
+  "version": "1.3.0",
+  "description": "Madar ERP - complete business management",
+  "main": "main.js",
+  "author": "Madar",
+  "license": "Commercial",
+  "dependencies": {
+    "electron": "^33.4.11"
+  }
+}
