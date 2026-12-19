@@ -1,0 +1,15 @@
+{
+  "name": "madar-erp",
+  "version": "1.2.0",
+  "description": "مدار ERP — نظام إدارة متكامل يعمل بدون إنترنت (فواتير، مخزون، عملاء، خزينة، تقارير)",
+  "private": true,
+  "scripts": {
+    "build": "bash build.sh",
+    "dist": "bash build.sh && bash tools/mk-dist.sh",
+    "serve": "python3 -m http.server 8080 --directory dist",
+    "android": "cd android && bash build.sh madar-erp-1.2.0.apk",
+    "win": "cd electron && npm install && npx electron-builder --win nsis"
+  },
+  "keywords": ["erp", "invoicing", "inventory", "offline", "pwa", "arabic"],
+  "license": "Commercial"
+}

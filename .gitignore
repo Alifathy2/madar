@@ -1,0 +1,27 @@
+# مفاتيح وأسرار — ما تترفعش على GitHub
+*.keystore
+*.jks
+*.apk
+*.aab
+*.idsig
+*.exe
+*.dmg
+*.msi
+*.zip
+*.tar.gz
+
+# بيئة العمل
+node_modules/
+dist-electron/
+build/
+.gradle/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# مخرجات البناء المؤقتة
+android/build/
+electron/dist/
+*.tmp
